@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+
+{% block title %}Patient Profile - DiagnoX{% endblock %}
+{% block page_title %}Patient Profile{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h2 class="fw-bold">{{ patient.name }}</h2>
+            <p class="text-muted">Patient ID: {{ patient.id }} | {{ patient.diagnosis }}</p>
+        </div>
+        <div>
+            <button class="btn btn-outline-primary me-2">
+                <i class="bi bi-pencil me-2"></i>Edit Profile
+            </button>
+            <button class="btn btn-primary">
+                <i class="bi bi-plus-circle me-2"></i>New Diagnostic
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Patient Information -->
+    <div class="col-12 col-lg-4 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Patient Information</h5>
+                <div class="text-center mb-4">
+                    <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex p-4 mb-3">
+                        <i class="bi bi-person-fill fs-1 text-primary"></i>
+                    </div>
+                    <h5>{{ patient.name }}</h5>
+                    <p class="text-muted">Patient ID: {{ patient.id }}</p>
+                </div>
+                
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <strong>Age:</strong>
+                    </div>
+                    <div class="col-6">
+                        {{ patient.age }} years
+                    </div>
+                </div>
+                
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <strong>Gender:</strong>
+                    </div>
+                    <div class="col-6">
+                        {{ patient.gender }}
+                    </div>
+                </div>
+                
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <strong>Diagnosis:</strong>
+                    </div>
+                    <div class="col-6">
+                        {{ patient.diagnosis }}
+                    </div>
+                </div>
+                
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <strong>Status:</strong>
+                    </div>
+                    <div class="col-6">
+                        <span class="badge bg-success">{{ patient.status }}</span>
+                    </div>
+                </div>
+                
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <strong>Joined:</strong>
+                    </div>
+                    <div class="col-6">
+                        {{ patient.created_at.strftime('%m/%d/%Y') }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Stats -->
+        <div class="card mt-4">
+            <div class="card-body">
+                <h6 class="card-title">Quick Statistics</h6>
+                <div class="row text-center">
+                    <div class="col-6">
+                        <h4 class="text-primary mb-0">{{ diagnostics | length }}</h4>
+                        <small class="text-muted">Diagnostics</small>
+                    </div>
+                    <div class="col-6">
+                        <h4 class="text-success mb-0">{{ diagnostics | selectattr('status', 'equalto', 'completed') | list | length }}</h4>
+                        <small class="text-muted">Completed</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Diagnostic History -->
+    <div class="col-12 col-lg-8 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Diagnostic History</h5>
+                {% if diagnostics %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Modality</th>
+                                <th>Result</th>
+                                <th>Accuracy</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for diagnostic in diagnostics %}
+                            <tr>
+                                <td>
+                                    <small>{{ diagnostic.created_at.strftime('%m/%d/%Y %H:%M') }}</small>
+                                </td>
+                                <td>
+                                    <span class="badge bg-secondary">{{ diagnostic.modality }}</span>
+                                </td>
+                                <td>
+                                    <span class="text-truncate d-inline-block" style="max-width: 200px;">
+                                        {{ diagnostic.result or 'N/A' }}
+                                    </span>
+                                </td>
+                                <td>
+                                    {% if diagnostic.accuracy %}
+                                        <div class="d-flex align-items-center">
+                                            <div class="progress me-2" style="width: 60px; height: 6px;">
+                                                <div class="progress-bar bg-success" style="width: {{ diagnostic.accuracy }}%"></div>
+                                            </div>
+                                            <small>{{ "%.1f"|format(diagnostic.accuracy) }}%</small>
+                                        </div>
+                                    {% else %}
+                                        <span class="text-muted">-</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if diagnostic.status == 'completed' %}
+                                        <span class="badge bg-success">Completed</span>
+                                    {% elif diagnostic.status == 'processing' %}
+                                        <span class="badge bg-warning">Processing</span>
+                                    {% elif diagnostic.status == 'pending' %}
+                                        <span class="badge bg-info">Pending</span>
+                                    {% else %}
+                                        <span class="badge bg-danger">Error</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sm">
+                                        <button class="btn btn-outline-primary" title="View Details">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                        <button class="btn btn-outline-success" title="Download Report">
+                                            <i class="bi bi-download"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="bi bi-clipboard-data fs-1 text-muted"></i>
+                    <p class="text-muted mt-2">No diagnostic history available</p>
+                    <p class="text-muted">Run a diagnostic to see results here</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Treatment Recommendations -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">AI Treatment Recommendations</h5>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="border rounded p-3">
+                            <h6 class="text-primary">Primary Recommendation</h6>
+                            <p class="mb-2">Based on the latest diagnostic results, we recommend:</p>
+                            <ul class="mb-0">
+                                <li>Regular monitoring of vital signs</li>
+                                <li>Medication adjustment as needed</li>
+                                <li>Lifestyle modifications</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="border rounded p-3">
+                            <h6 class="text-success">Confidence Level</h6>
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span>AI Confidence</span>
+                                    <span>94.2%</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar bg-success" style="width: 94.2%"></div>
+                                </div>
+                            </div>
+                            <small class="text-muted">Based on {{ diagnostics | length }} diagnostic sessions</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,967 @@
+{% extends "base.html" %}
+
+{% block title %}DiagnoX - AI Healthcare Platform{% endblock %}
+{% block page_title %}Home{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section text-center py-5 mb-5">
+    <div class="hero-background"></div>
+    <div class="container position-relative">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <!-- Logo and Brand -->
+                <div class="mb-4">
+                    <div class="logo-container d-inline-block mb-3">
+                        <div class="logo-icon">
+                            <i class="bi bi-heart-pulse-fill"></i>
+                        </div>
+                    </div>
+                    <h1 class="brand-title mb-2">DiagnoX</h1>
+                    <p class="brand-subtitle">AI-Powered Healthcare Diagnostics</p>
+                </div>
+                
+                <!-- Main Headline -->
+                <h2 class="hero-headline mb-4">
+                    YOUR HEALTH, OUR PRIORITY – 
+                    <span class="highlight">AI DIAGNOSTICS MADE SIMPLE</span>
+                </h2>
+                
+                <!-- Tagline -->
+                <p class="hero-tagline mb-5">
+                    Advanced AI-powered diagnostics and personalized treatment recommendations delivered with precision and transparency
+                </p>
+                
+                <!-- User Avatars -->
+                <div class="user-avatars mb-4">
+                    <div class="avatar-group">
+                        <div class="avatar">👨‍⚕️</div>
+                        <div class="avatar">👩‍⚕️</div>
+                        <div class="avatar">👨‍💻</div>
+                        <div class="avatar-plus">+</div>
+                    </div>
+                    <small class="text-muted">Trusted by healthcare professionals worldwide</small>
+                </div>
+                
+                <!-- Email Signup -->
+                <div class="email-signup-container mb-4">
+                    <div class="email-signup">
+                        <input type="email" class="form-control" placeholder="Enter your email" id="emailInput">
+                        <button class="btn btn-primary" onclick="getStarted()">
+                            Get Started <i class="bi bi-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Social Media -->
+                <div class="social-section">
+                    <p class="social-text mb-3">Join Our Community and Stay Updated: Follow Us on Social Media for the Latest AI Healthcare Insights!</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-icon facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon twitter"><i class="bi bi-twitter-x"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Central Visual Section -->
+<div class="central-visual-section mb-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="central-visual">
+                    <div class="ai-brain-image">
+                        <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=300&fit=crop&crop=center" alt="AI Brain Network" class="img-fluid rounded">
+                    </div>
+                    <!-- Feature Tags -->
+                    <div class="feature-tag tag-1">
+                        <i class="bi bi-brain me-2"></i>
+                        AI Diagnostics
+                    </div>
+                    <div class="feature-tag tag-2">
+                        <i class="bi bi-lightbulb me-2"></i>
+                        Explainable AI
+                    </div>
+                    <div class="feature-tag tag-3">
+                        <i class="bi bi-graph-up me-2"></i>
+                        Analytics
+                    </div>
+                    <div class="feature-tag tag-4">
+                        <i class="bi bi-shield-check me-2"></i>
+                        Secure & Compliant
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-5">
+    <div class="col-md-6 mb-4">
+        <div class="stat-card">
+            <div class="stat-header">
+                <h5 class="stat-title">
+                    <i class="bi bi-graph-up-arrow me-2"></i>
+                    Evolving AI Solutions
+                </h5>
+            </div>
+            <div class="stat-content">
+                <p class="stat-description">Increase in AI diagnostic accuracy globally in 2024</p>
+                <div class="stat-value">+15%</div>
+                <div class="progress-container">
+                    <div class="progress">
+                        <div class="progress-bar" style="width: 75%"></div>
+                    </div>
+                    <div class="progress-labels">
+                        <span>0</span>
+                        <span>50</span>
+                        <span>100</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="stat-card">
+            <div class="stat-header">
+                <h5 class="stat-title">
+                    <i class="bi bi-graph-up-arrow me-2"></i>
+                    Healthcare Professional Satisfaction
+                </h5>
+            </div>
+            <div class="stat-content">
+                <div class="stat-value">+12%</div>
+                <div class="satisfaction-chart">
+                    <canvas id="satisfactionChart" height="80"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Key Features with Images -->
+<div class="row mb-5">
+    <div class="col-12">
+        <h3 class="text-center mb-4">Key Features</h3>
+    </div>
+    <div class="col-md-6 col-lg-3 mb-4">
+        <div class="feature-card">
+            <div class="feature-image">
+                <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=300&h=200&fit=crop&crop=center" alt="AI Diagnostics" class="img-fluid rounded">
+            </div>
+            <div class="feature-content">
+                <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex p-3 mb-3">
+                    <i class="bi bi-brain fs-2 text-primary"></i>
+                </div>
+                <h5 class="card-title">AI Diagnostics</h5>
+                <p class="card-text text-muted">Advanced machine learning models for accurate disease diagnosis and prediction.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3 mb-4">
+        <div class="feature-card">
+            <div class="feature-image">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=300&h=200&fit=crop&crop=center" alt="Explainable AI" class="img-fluid rounded">
+            </div>
+            <div class="feature-content">
+                <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex p-3 mb-3">
+                    <i class="bi bi-lightbulb fs-2 text-success"></i>
+                </div>
+                <h5 class="card-title">Explainable AI</h5>
+                <p class="card-text text-muted">Transparent AI decisions with detailed explanations and confidence metrics.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3 mb-4">
+        <div class="feature-card">
+            <div class="feature-image">
+                <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=300&h=200&fit=crop&crop=center" alt="Analytics" class="img-fluid rounded">
+            </div>
+            <div class="feature-content">
+                <div class="bg-info bg-opacity-10 rounded-circle d-inline-flex p-3 mb-3">
+                    <i class="bi bi-graph-up fs-2 text-info"></i>
+                </div>
+                <h5 class="card-title">Analytics</h5>
+                <p class="card-text text-muted">Comprehensive analytics and reporting for healthcare insights and trends.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3 mb-4">
+        <div class="feature-card">
+            <div class="feature-image">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=300&h=200&fit=crop&crop=center" alt="Security" class="img-fluid rounded">
+            </div>
+            <div class="feature-content">
+                <div class="bg-warning bg-opacity-10 rounded-circle d-inline-flex p-3 mb-3">
+                    <i class="bi bi-shield-check fs-2 text-warning"></i>
+                </div>
+                <h5 class="card-title">Secure & Compliant</h5>
+                <p class="card-text text-muted">HIPAA-compliant platform with enterprise-grade security and privacy protection.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Platform Statistics -->
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="platform-stats">
+            <div class="stats-background"></div>
+            <div class="stats-content">
+                <h4 class="text-center mb-4">Platform Statistics</h4>
+                <div class="row text-center">
+                    <div class="col-md-3 mb-3">
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="bi bi-people-fill"></i>
+                            </div>
+                            <h3>{{ total_patients or 1247 }}</h3>
+                            <small>Patients Served</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="bi bi-stethoscope"></i>
+                            </div>
+                            <h3>{{ total_diagnostics or 1890 }}</h3>
+                            <small>AI Diagnoses</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="bi bi-check-circle-fill"></i>
+                            </div>
+                            <h3>94.2%</h3>
+                            <small>Accuracy Rate</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="bi bi-clock-history"></i>
+                            </div>
+                            <h3>2.3s</h3>
+                            <small>Avg. Processing Time</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mb-5">
+    <div class="col-12">
+        <h3 class="text-center mb-4">Get Started with DiagnoX</h3>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="action-card">
+            <div class="action-image">
+                <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=300&h=200&fit=crop&crop=center" alt="Upload Data" class="img-fluid rounded mb-3">
+            </div>
+            <div class="action-icon">
+                <i class="bi bi-cloud-upload"></i>
+            </div>
+            <h5>Upload Patient Data</h5>
+            <p>Upload EHR data, medical images, or genomic data for AI analysis</p>
+            <a href="{{ url_for('data_upload') }}" class="btn btn-outline-primary">
+                Start Upload <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="action-card">
+            <div class="action-image">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=300&h=200&fit=crop&crop=center" alt="Run Diagnostics" class="img-fluid rounded mb-3">
+            </div>
+            <div class="action-icon">
+                <i class="bi bi-stethoscope"></i>
+            </div>
+            <h5>Run Diagnostics</h5>
+            <p>Execute AI-powered diagnostic analysis on patient data</p>
+            <a href="{{ url_for('diagnostics') }}" class="btn btn-outline-success">
+                Start Analysis <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="action-card">
+            <div class="action-image">
+                <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=300&h=200&fit=crop&crop=center" alt="View Analytics" class="img-fluid rounded mb-3">
+            </div>
+            <div class="action-icon">
+                <i class="bi bi-graph-up"></i>
+            </div>
+            <h5>View Analytics</h5>
+            <p>Explore comprehensive analytics and performance insights</p>
+            <a href="{{ url_for('analytics') }}" class="btn btn-outline-info">
+                View Reports <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Call to Action -->
+<div class="row">
+    <div class="col-12">
+        <div class="cta-section">
+            <div class="cta-background"></div>
+            <div class="cta-content text-center py-5">
+                <h3 class="mb-3 text-white">Ready to Transform Healthcare?</h3>
+                <p class="lead mb-4 text-white-75">Join thousands of healthcare professionals using DiagnoX for better patient outcomes.</p>
+                <a href="{{ url_for('dashboard') }}" class="btn btn-light btn-lg">
+                    <i class="bi bi-rocket-takeoff me-2"></i>Launch DiagnoX
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<style>
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 1rem;
+    margin: -2rem -2rem 2rem -2rem;
+    padding: 3rem 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1200&h=600&fit=crop&crop=center');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.1;
+    z-index: 0;
+}
+
+.hero-section .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Logo and Brand */
+.logo-container {
+    position: relative;
+}
+
+.logo-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #28a745, #20c997);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    box-shadow: 0 8px 25px rgba(40, 167, 69, 0.3);
+}
+
+.logo-icon i {
+    font-size: 2.5rem;
+    color: white;
+}
+
+.brand-title {
+    font-size: 3rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #28a745, #20c997);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0;
+}
+
+.brand-subtitle {
+    color: #6c757d;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+/* Hero Headline */
+.hero-headline {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #343a40;
+    line-height: 1.2;
+}
+
+.hero-headline .highlight {
+    color: #28a745;
+}
+
+.hero-tagline {
+    font-size: 1.2rem;
+    color: #6c757d;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* User Avatars */
+.user-avatars {
+    margin: 2rem 0;
+}
+
+.avatar-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.avatar-plus {
+    width: 40px;
+    height: 40px;
+    background: #28a745;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* Email Signup */
+.email-signup-container {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.email-signup {
+    display: flex;
+    gap: 0.5rem;
+    background: white;
+    padding: 0.5rem;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.email-signup .form-control {
+    border: none;
+    border-radius: 25px;
+    padding: 0.75rem 1.5rem;
+    flex: 1;
+}
+
+.email-signup .form-control:focus {
+    box-shadow: none;
+}
+
+.email-signup .btn {
+    border-radius: 25px;
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, #28a745, #20c997);
+    border: none;
+    font-weight: 600;
+}
+
+/* Social Section */
+.social-section {
+    margin-top: 2rem;
+}
+
+.social-text {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+
+.social-icon:hover {
+    transform: scale(1.1);
+    color: white;
+}
+
+.social-icon.instagram {
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+}
+
+.social-icon.facebook {
+    background: #1877f2;
+}
+
+.social-icon.twitter {
+    background: #1da1f2;
+}
+
+/* Central Visual */
+.central-visual-section {
+    position: relative;
+    min-height: 300px;
+}
+
+.central-visual {
+    position: relative;
+    height: 300px;
+    background: linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(32, 201, 151, 0.1));
+    border-radius: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.central-visual::before {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: linear-gradient(135deg, #28a745, #20c997);
+    border-radius: 50%;
+    opacity: 0.1;
+    animation: pulse 3s infinite;
+}
+
+.ai-brain-image {
+    position: relative;
+    z-index: 2;
+    max-width: 200px;
+    margin: 0 auto;
+}
+
+.ai-brain-image img {
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.1; }
+    50% { transform: scale(1.1); opacity: 0.2; }
+}
+
+/* Feature Tags */
+.feature-tag {
+    position: absolute;
+    background: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    font-weight: 600;
+    color: #28a745;
+    display: flex;
+    align-items: center;
+    animation: float 3s ease-in-out infinite;
+    z-index: 3;
+}
+
+.feature-tag.tag-1 {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.feature-tag.tag-2 {
+    top: 20%;
+    right: 10%;
+    animation-delay: 0.5s;
+}
+
+.feature-tag.tag-3 {
+    bottom: 20%;
+    left: 10%;
+    animation-delay: 1s;
+}
+
+.feature-tag.tag-4 {
+    bottom: 20%;
+    right: 10%;
+    animation-delay: 1.5s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Statistics Cards */
+.stat-card {
+    background: white;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    height: 100%;
+    transition: transform 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-header {
+    margin-bottom: 1rem;
+}
+
+.stat-title {
+    color: #28a745;
+    font-weight: 600;
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.stat-description {
+    color: #6c757d;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.stat-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #28a745;
+    margin-bottom: 1rem;
+}
+
+.progress-container {
+    margin-top: 1rem;
+}
+
+.progress {
+    height: 8px;
+    border-radius: 4px;
+    background: #e9ecef;
+    margin-bottom: 0.5rem;
+}
+
+.progress-bar {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    border-radius: 4px;
+}
+
+.progress-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+/* Feature Cards */
+.feature-card {
+    background: white;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    height: 100%;
+    transition: transform 0.2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-image {
+    height: 150px;
+    overflow: hidden;
+}
+
+.feature-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.feature-card:hover .feature-image img {
+    transform: scale(1.05);
+}
+
+.feature-content {
+    padding: 1.5rem;
+    text-align: center;
+}
+
+/* Action Cards */
+.action-card {
+    background: white;
+    border-radius: 1rem;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    height: 100%;
+    transition: transform 0.2s;
+}
+
+.action-card:hover {
+    transform: translateY(-5px);
+}
+
+.action-image {
+    height: 120px;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.action-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.action-card:hover .action-image img {
+    transform: scale(1.05);
+}
+
+.action-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #28a745, #20c997);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+}
+
+.action-icon i {
+    font-size: 2rem;
+    color: white;
+}
+
+.action-card h5 {
+    color: #343a40;
+    margin-bottom: 1rem;
+}
+
+.action-card p {
+    color: #6c757d;
+    margin-bottom: 1.5rem;
+}
+
+/* Platform Statistics */
+.platform-stats {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    border-radius: 1rem;
+    padding: 2rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.stats-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&h=400&fit=crop&crop=center');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.1;
+}
+
+.stats-content {
+    position: relative;
+    z-index: 1;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+}
+
+.stat-icon i {
+    font-size: 1.5rem;
+    color: white;
+}
+
+.stat-item h3 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.stat-item small {
+    opacity: 0.8;
+    font-size: 0.9rem;
+}
+
+/* CTA Section */
+.cta-section {
+    position: relative;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.cta-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1200&h=400&fit=crop&crop=center');
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.3);
+}
+
+.cta-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-headline {
+        font-size: 2rem;
+    }
+    
+    .brand-title {
+        font-size: 2.5rem;
+    }
+    
+    .email-signup {
+        flex-direction: column;
+        border-radius: 1rem;
+    }
+    
+    .email-signup .form-control,
+    .email-signup .btn {
+        border-radius: 0.5rem;
+    }
+    
+    .feature-tag {
+        position: relative;
+        margin: 0.5rem;
+        animation: none;
+    }
+    
+    .central-visual {
+        height: auto;
+        padding: 2rem;
+        flex-direction: column;
+    }
+    
+    .ai-brain-image {
+        max-width: 150px;
+        margin-bottom: 2rem;
+    }
+}
+</style>
+
+<script>
+// Satisfaction Chart
+const satisfactionCtx = document.getElementById('satisfactionChart').getContext('2d');
+const satisfactionChart = new Chart(satisfactionCtx, {
+    type: 'line',
+    data: {
+        labels: ['2020', '2021', '2022', '2023', '2024'],
+        datasets: [{
+            label: 'Satisfaction %',
+            data: [75, 82, 88, 92, 95],
+            borderColor: '#28a745',
+            backgroundColor: 'rgba(40, 167, 69, 0.1)',
+            borderWidth: 3,
+            fill: true,
+            tension: 0.4,
+            pointBackgroundColor: '#28a745',
+            pointBorderColor: '#fff',
+            pointBorderWidth: 2,
+            pointRadius: 4
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100,
+                ticks: {
+                    color: '#6c757d',
+                    font: {
+                        size: 10
+                    }
+                },
+                grid: {
+                    color: 'rgba(0,0,0,0.1)'
+                }
+            },
+            x: {
+                ticks: {
+                    color: '#6c757d',
+                    font: {
+                        size: 10
+                    }
+                },
+                grid: {
+                    display: false
+                }
+            }
+        }
+    }
+});
+
+// Get Started Function
+function getStarted() {
+    const email = document.getElementById('emailInput').value;
+    if (email) {
+        window.location.href = "{{ url_for('dashboard') }}";
+    } else {
+        alert('Please enter your email address');
+    }
+}
+</script>
+{% endblock %}

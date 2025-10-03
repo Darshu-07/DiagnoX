@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block title %}Diagnostics - DiagnoX{% endblock %}
+{% block page_title %}Diagnostics{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h2 class="fw-bold">Diagnostics</h2>
+    <p class="text-muted">AI-powered diagnostic analysis and results</p>
+</div>
+
+<div class="row">
+    <!-- Run New Diagnostic -->
+    <div class="col-12 col-lg-4 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Run New Diagnostic</h5>
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="patient_id" class="form-label">Select Patient</label>
+                        <select class="form-select" id="patient_id" name="patient_id" required>
+                            <option value="">Choose patient...</option>
+                            {% for patient in patients %}
+                            <option value="{{ patient.id }}">{{ patient.name }} (ID: {{ patient.id }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="modality" class="form-label">Data Modality</label>
+                        <select class="form-select" id="modality" name="modality" required>
+                            <option value="">Select modality...</option>
+                            <option value="EHR">EHR Data</option>
+                            <option value="Images">Medical Images</option>
+                            <option value="Genomics">Genomics</option>
+                            <option value="Multi-modal">Multi-modal</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-play-circle me-2"></i>Run Diagnostic
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Diagnostic Stats -->
+        <div class="card mt-4">
+            <div class="card-body">
+                <h6 class="card-title">Diagnostic Statistics</h6>
+                <div class="row text-center">
+                    <div class="col-6">
+                        <h4 class="text-primary mb-0">{{ diagnostics | length }}</h4>
+                        <small class="text-muted">Total</small>
+                    </div>
+                    <div class="col-6">
+                        <h4 class="text-success mb-0">{{ diagnostics | selectattr('status', 'equalto', 'completed') | list | length }}</h4>
+                        <small class="text-muted">Completed</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Diagnostic History -->
+    <div class="col-12 col-lg-8 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Diagnostic History</h5>
+                {% if diagnostics %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Modality</th>
+                                <th>Accuracy</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for diagnostic in diagnostics %}
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-primary bg-opacity-10 rounded-circle p-2 me-2">
+                                            <i class="bi bi-person text-primary"></i>
+                                        </div>
+                                        <div>
+                                            <strong>Patient {{ diagnostic.patient_id }}</strong>
+                                            <br>
+                                            <small class="text-muted">{{ diagnostic.created_at.strftime('%m/%d/%Y') }}</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-secondary">{{ diagnostic.modality }}</span>
+                                </td>
+                                <td>
+                                    {% if diagnostic.accuracy %}
+                                        <div class="d-flex align-items-center">
+                                            <div class="progress me-2" style="width: 60px; height: 6px;">
+                                                <div class="progress-bar bg-success" style="width: {{ diagnostic.accuracy }}%"></div>
+                                            </div>
+                                            <small>{{ "%.1f"|format(diagnostic.accuracy) }}%</small>
+                                        </div>
+                                    {% else %}
+                                        <span class="text-muted">-</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if diagnostic.status == 'completed' %}
+                                        <span class="badge bg-success">Completed</span>
+                                    {% elif diagnostic.status == 'processing' %}
+                                        <span class="badge bg-warning">Processing</span>
+                                    {% elif diagnostic.status == 'pending' %}
+                                        <span class="badge bg-info">Pending</span>
+                                    {% else %}
+                                        <span class="badge bg-danger">Error</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <small class="text-muted">{{ diagnostic.created_at.strftime('%m/%d %H:%M') }}</small>
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sm">
+                                        <button class="btn btn-outline-primary" title="View Details">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                        <button class="btn btn-outline-success" title="Download Report">
+                                            <i class="bi bi-download"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="bi bi-stethoscope fs-1 text-muted"></i>
+                    <p class="text-muted mt-2">No diagnostics run yet</p>
+                    <p class="text-muted">Start by running a new diagnostic analysis</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Diagnostic Performance -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Diagnostic Performance Overview</h5>
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <div class="text-center">
+                            <h3 class="text-primary mb-0">94.2%</h3>
+                            <small class="text-muted">Overall Accuracy</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="text-center">
+                            <h3 class="text-success mb-0">2.3s</h3>
+                            <small class="text-muted">Avg. Processing Time</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="text-center">
+                            <h3 class="text-info mb-0">1,247</h3>
+                            <small class="text-muted">Total Cases</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="text-center">
+                            <h3 class="text-warning mb-0">23</h3>
+                            <small class="text-muted">Pending Reviews</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

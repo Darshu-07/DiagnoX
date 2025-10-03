@@ -1,0 +1,467 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics - DiagnoX{% endblock %}
+{% block page_title %}Analytics{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h2 class="fw-bold">Analytics & Reporting</h2>
+    <p class="text-muted">Comprehensive analytics and insights from your healthcare data</p>
+</div>
+
+<div class="row">
+    <!-- Monthly Trends -->
+    <div class="col-12 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Monthly Performance Trends</h5>
+                <canvas id="monthlyChart" height="150"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Key Metrics -->
+    <div class="col-12 col-md-6 col-lg-3 mb-4">
+        <div class="card stat-card">
+            <div class="card-body text-center">
+                <div class="bg-white bg-opacity-25 rounded-circle d-inline-flex p-3 mb-3">
+                    <i class="bi bi-graph-up fs-2"></i>
+                </div>
+                <h3 class="mb-0">94.2%</h3>
+                <small class="opacity-75">Overall Accuracy</small>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-12 col-md-6 col-lg-3 mb-4">
+        <div class="card stat-card success">
+            <div class="card-body text-center">
+                <div class="bg-white bg-opacity-25 rounded-circle d-inline-flex p-3 mb-3">
+                    <i class="bi bi-people-fill fs-2"></i>
+                </div>
+                <h3 class="mb-0">1,247</h3>
+                <small class="opacity-75">Total Patients</small>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-12 col-md-6 col-lg-3 mb-4">
+        <div class="card stat-card info">
+            <div class="card-body text-center">
+                <div class="bg-white bg-opacity-25 rounded-circle d-inline-flex p-3 mb-3">
+                    <i class="bi bi-clock-history fs-2"></i>
+                </div>
+                <h3 class="mb-0">2.3s</h3>
+                <small class="opacity-75">Avg. Processing Time</small>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-12 col-md-6 col-lg-3 mb-4">
+        <div class="card stat-card warning">
+            <div class="card-body text-center">
+                <div class="bg-white bg-opacity-25 rounded-circle d-inline-flex p-3 mb-3">
+                    <i class="bi bi-exclamation-triangle-fill fs-2"></i>
+                </div>
+                <h3 class="mb-0">23</h3>
+                <small class="opacity-75">Pending Reviews</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Performance by Modality -->
+    <div class="col-12 col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Performance by Data Modality</h5>
+                <canvas id="modalityPerformanceChart" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Accuracy Distribution -->
+    <div class="col-12 col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Accuracy Distribution</h5>
+                <canvas id="accuracyDistributionChart" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Top Performing Models -->
+    <div class="col-12 col-lg-8 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Top Performing Models</h5>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Model</th>
+                                <th>Accuracy</th>
+                                <th>Precision</th>
+                                <th>Recall</th>
+                                <th>F1-Score</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-primary bg-opacity-10 rounded-circle p-2 me-2">
+                                            <i class="bi bi-cpu text-primary"></i>
+                                        </div>
+                                        <div>
+                                            <strong>Multi-Modal Fusion</strong>
+                                            <br>
+                                            <small class="text-muted">Latest version</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="progress me-2" style="width: 60px; height: 6px;">
+                                            <div class="progress-bar bg-success" style="width: 94.2%"></div>
+                                        </div>
+                                        <small>94.2%</small>
+                                    </div>
+                                </td>
+                                <td>92.8%</td>
+                                <td>95.1%</td>
+                                <td>93.9%</td>
+                                <td><span class="badge bg-success">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-success bg-opacity-10 rounded-circle p-2 me-2">
+                                            <i class="bi bi-image text-success"></i>
+                                        </div>
+                                        <div>
+                                            <strong>Image Analysis</strong>
+                                            <br>
+                                            <small class="text-muted">CNN-based</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="progress me-2" style="width: 60px; height: 6px;">
+                                            <div class="progress-bar bg-success" style="width: 91.5%"></div>
+                                        </div>
+                                        <small>91.5%</small>
+                                    </div>
+                                </td>
+                                <td>90.2%</td>
+                                <td>92.8%</td>
+                                <td>91.5%</td>
+                                <td><span class="badge bg-success">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-warning bg-opacity-10 rounded-circle p-2 me-2">
+                                            <i class="bi bi-dna text-warning"></i>
+                                        </div>
+                                        <div>
+                                            <strong>Genomic Analysis</strong>
+                                            <br>
+                                            <small class="text-muted">Transformer-based</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="progress me-2" style="width: 60px; height: 6px;">
+                                            <div class="progress-bar bg-warning" style="width: 88.7%"></div>
+                                        </div>
+                                        <small>88.7%</small>
+                                    </div>
+                                </td>
+                                <td>87.3%</td>
+                                <td>89.1%</td>
+                                <td>88.2%</td>
+                                <td><span class="badge bg-warning">Training</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recent Activity -->
+    <div class="col-12 col-lg-4 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Recent Analytics Events</h5>
+                <div class="list-group list-group-flush">
+                    <div class="list-group-item border-0 px-0">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-success bg-opacity-10 rounded-circle p-2 me-3">
+                                <i class="bi bi-check-circle text-success"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">Model Update Completed</h6>
+                                <small class="text-muted">Multi-modal fusion model updated</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="list-group-item border-0 px-0">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-info bg-opacity-10 rounded-circle p-2 me-3">
+                                <i class="bi bi-graph-up text-info"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">Performance Improved</h6>
+                                <small class="text-muted">Accuracy increased by 2.1%</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="list-group-item border-0 px-0">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-warning bg-opacity-10 rounded-circle p-2 me-3">
+                                <i class="bi bi-exclamation-triangle text-warning"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">Anomaly Detected</h6>
+                                <small class="text-muted">Unusual pattern in genomic data</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Monthly Trends Chart
+const monthlyCtx = document.getElementById('monthlyChart').getContext('2d');
+const monthlyChart = new Chart(monthlyCtx, {
+    type: 'line',
+    data: {
+        labels: {{ monthly_data | map(attribute='month') | list | tojson }},
+        datasets: [{
+            label: 'Patients',
+            data: {{ monthly_data | map(attribute='patients') | list | tojson }},
+            borderColor: '#1976d2',
+            backgroundColor: 'rgba(25, 118, 210, 0.1)',
+            borderWidth: 2,
+            fill: true,
+            tension: 0.4,
+            yAxisID: 'y'
+        }, {
+            label: 'Diagnostics',
+            data: {{ monthly_data | map(attribute='diagnostics') | list | tojson }},
+            borderColor: '#dc004e',
+            backgroundColor: 'rgba(220, 0, 78, 0.1)',
+            borderWidth: 2,
+            fill: true,
+            tension: 0.4,
+            yAxisID: 'y'
+        }, {
+            label: 'Accuracy (%)',
+            data: {{ monthly_data | map(attribute='accuracy') | list | tojson }},
+            borderColor: '#2e7d32',
+            backgroundColor: 'rgba(46, 125, 50, 0.1)',
+            borderWidth: 2,
+            fill: false,
+            tension: 0.4,
+            yAxisID: 'y1'
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: {
+            mode: 'index',
+            intersect: false,
+        },
+        plugins: {
+            legend: {
+                labels: {
+                    font: {
+                        size: 10
+                    }
+                }
+            }
+        },
+        scales: {
+            x: {
+                display: true,
+                title: {
+                    display: true,
+                    text: 'Month',
+                    font: {
+                        size: 11
+                    }
+                },
+                ticks: {
+                    font: {
+                        size: 10
+                    }
+                }
+            },
+            y: {
+                type: 'linear',
+                display: true,
+                position: 'left',
+                title: {
+                    display: true,
+                    text: 'Count',
+                    font: {
+                        size: 11
+                    }
+                },
+                ticks: {
+                    font: {
+                        size: 10
+                    }
+                }
+            },
+            y1: {
+                type: 'linear',
+                display: true,
+                position: 'right',
+                title: {
+                    display: true,
+                    text: 'Accuracy (%)',
+                    font: {
+                        size: 11
+                    }
+                },
+                grid: {
+                    drawOnChartArea: false,
+                },
+                ticks: {
+                    font: {
+                        size: 10
+                    }
+                }
+            }
+        }
+    }
+});
+
+// Modality Performance Chart
+const modalityPerformanceCtx = document.getElementById('modalityPerformanceChart').getContext('2d');
+const modalityPerformanceChart = new Chart(modalityPerformanceCtx, {
+    type: 'radar',
+    data: {
+        labels: ['Accuracy', 'Precision', 'Recall', 'F1-Score', 'Speed', 'Reliability'],
+        datasets: [{
+            label: 'EHR Data',
+            data: [92, 90, 94, 92, 95, 93],
+            borderColor: '#1976d2',
+            backgroundColor: 'rgba(25, 118, 210, 0.2)',
+            borderWidth: 2
+        }, {
+            label: 'Medical Images',
+            data: [91, 89, 93, 91, 88, 92],
+            borderColor: '#dc004e',
+            backgroundColor: 'rgba(220, 0, 78, 0.2)',
+            borderWidth: 2
+        }, {
+            label: 'Genomics',
+            data: [88, 87, 89, 88, 85, 90],
+            borderColor: '#2e7d32',
+            backgroundColor: 'rgba(46, 125, 50, 0.2)',
+            borderWidth: 2
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                labels: {
+                    font: {
+                        size: 10
+                    }
+                }
+            }
+        },
+        scales: {
+            r: {
+                beginAtZero: true,
+                max: 100,
+                ticks: {
+                    font: {
+                        size: 9
+                    }
+                },
+                pointLabels: {
+                    font: {
+                        size: 9
+                    }
+                }
+            }
+        }
+    }
+});
+
+// Accuracy Distribution Chart
+const accuracyDistributionCtx = document.getElementById('accuracyDistributionChart').getContext('2d');
+const accuracyDistributionChart = new Chart(accuracyDistributionCtx, {
+    type: 'bar',
+    data: {
+        labels: ['90-95%', '85-90%', '80-85%', '75-80%', '<75%'],
+        datasets: [{
+            label: 'Number of Cases',
+            data: [45, 30, 15, 8, 2],
+            backgroundColor: [
+                'rgba(46, 125, 50, 0.8)',
+                'rgba(25, 118, 210, 0.8)',
+                'rgba(237, 108, 2, 0.8)',
+                'rgba(220, 0, 78, 0.8)',
+                'rgba(156, 39, 176, 0.8)'
+            ],
+            borderWidth: 0
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                grid: {
+                    color: 'rgba(0,0,0,0.1)'
+                },
+                ticks: {
+                    font: {
+                        size: 10
+                    }
+                }
+            },
+            x: {
+                grid: {
+                    display: false
+                },
+                ticks: {
+                    font: {
+                        size: 10
+                    }
+                }
+            }
+        }
+    }
+});
+</script>
+{% endblock %}

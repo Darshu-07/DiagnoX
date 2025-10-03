@@ -1,0 +1,243 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - DiagnoX{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h2 class="fw-bold">DiagnoX Dashboard</h2>
+    <p class="text-muted">AI-Powered Healthcare Diagnostics & Personalized Treatment Recommendations</p>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-12 col-sm-6 col-lg-3 mb-3">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="bg-white bg-opacity-25 rounded-circle p-3 me-3">
+                        <i class="bi bi-people-fill fs-4"></i>
+                    </div>
+                    <div>
+                        <h3 class="mb-0 fw-bold">{{ total_patients }}</h3>
+                        <small class="opacity-75">Total Patients</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-12 col-sm-6 col-lg-3 mb-3">
+        <div class="card stat-card info h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="bg-white bg-opacity-25 rounded-circle p-3 me-3">
+                        <i class="bi bi-stethoscope fs-4"></i>
+                    </div>
+                    <div>
+                        <h3 class="mb-0 fw-bold">{{ total_diagnostics }}</h3>
+                        <small class="opacity-75">AI Diagnoses</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-12 col-sm-6 col-lg-3 mb-3">
+        <div class="card stat-card success h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="bg-white bg-opacity-25 rounded-circle p-3 me-3">
+                        <i class="bi bi-check-circle-fill fs-4"></i>
+                    </div>
+                    <div>
+                        <h3 class="mb-0 fw-bold">{{ "%.1f"|format(accuracy_rate) }}%</h3>
+                        <small class="opacity-75">Accuracy Rate</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-12 col-sm-6 col-lg-3 mb-3">
+        <div class="card stat-card warning h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="bg-white bg-opacity-25 rounded-circle p-3 me-3">
+                        <i class="bi bi-exclamation-triangle-fill fs-4"></i>
+                    </div>
+                    <div>
+                        <h3 class="mb-0 fw-bold">{{ pending_reviews }}</h3>
+                        <small class="opacity-75">Pending Reviews</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Accuracy Trend Chart -->
+    <div class="col-12 col-lg-8 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Diagnostic Accuracy Trend</h5>
+                <canvas id="accuracyChart" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Data Modality Distribution -->
+    <div class="col-12 col-lg-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Data Modality Distribution</h5>
+                <canvas id="modalityChart" height="200"></canvas>
+                <div class="mt-3">
+                    {% for item in modality_data %}
+                    <div class="d-flex align-items-center mb-2">
+                        <div class="rounded-circle me-2" style="width: 12px; height: 12px; background-color: {{ item.color }};"></div>
+                        <small>{{ item.name }}: {{ item.value }}%</small>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recent Activity -->
+    <div class="col-12 col-lg-6 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Recent Activity</h5>
+                <div class="list-group list-group-flush">
+                    {% for diagnostic in recent_diagnostics %}
+                    <div class="list-group-item border-0 px-0">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-primary bg-opacity-10 rounded-circle p-2 me-3">
+                                <i class="bi bi-lightbulb text-primary"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1">Diagnosis completed</h6>
+                                <small class="text-muted">Patient ID: {{ diagnostic.patient_id }} — {{ diagnostic.created_at.strftime('%H:%M') }}</small>
+                            </div>
+                            <span class="badge bg-success">success</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div class="col-12 col-lg-6 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Quick Actions</h5>
+                <div class="d-grid gap-3">
+                    <a href="{{ url_for('data_upload') }}" class="btn btn-primary">
+                        <i class="bi bi-cloud-upload me-2"></i>Upload New Data
+                    </a>
+                    <div class="row">
+                        <div class="col-6">
+                            <a href="{{ url_for('diagnostics') }}" class="btn btn-outline-primary w-100">
+                                <i class="bi bi-stethoscope me-2"></i>Run Diagnostics
+                            </a>
+                        </div>
+                        <div class="col-6">
+                            <a href="{{ url_for('explainability') }}" class="btn btn-outline-primary w-100">
+                                <i class="bi bi-lightbulb me-2"></i>View Explanations
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Accuracy Trend Chart
+const accuracyCtx = document.getElementById('accuracyChart').getContext('2d');
+const accuracyChart = new Chart(accuracyCtx, {
+    type: 'line',
+    data: {
+        labels: {{ accuracy_data | map(attribute='month') | list | tojson }},
+        datasets: [{
+            label: 'Accuracy (%)',
+            data: {{ accuracy_data | map(attribute='accuracy') | list | tojson }},
+            borderColor: '#1976d2',
+            backgroundColor: 'rgba(25, 118, 210, 0.1)',
+            borderWidth: 2,
+            fill: true,
+            tension: 0.4,
+            pointBackgroundColor: '#1976d2',
+            pointBorderColor: '#fff',
+            pointBorderWidth: 1,
+            pointRadius: 3
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: false,
+                min: 80,
+                max: 100,
+                grid: {
+                    color: 'rgba(0,0,0,0.1)'
+                },
+                ticks: {
+                    font: {
+                        size: 10
+                    }
+                }
+            },
+            x: {
+                grid: {
+                    display: false
+                },
+                ticks: {
+                    font: {
+                        size: 10
+                    }
+                }
+            }
+        }
+    }
+});
+
+// Modality Distribution Chart
+const modalityCtx = document.getElementById('modalityChart').getContext('2d');
+const modalityChart = new Chart(modalityCtx, {
+    type: 'doughnut',
+    data: {
+        labels: {{ modality_data | map(attribute='name') | list | tojson }},
+        datasets: [{
+            data: {{ modality_data | map(attribute='value') | list | tojson }},
+            backgroundColor: {{ modality_data | map(attribute='color') | list | tojson }},
+            borderWidth: 0,
+            cutout: '70%'
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: false
+            }
+        }
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+
+{% block title %}Data Upload - DiagnoX{% endblock %}
+{% block page_title %}Data Upload{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h2 class="fw-bold">Data Upload</h2>
+    <p class="text-muted">Upload patient data from various sources for AI analysis</p>
+</div>
+
+<div class="row">
+    <!-- Upload Form -->
+    <div class="col-12 col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Upload New Data</h5>
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="file" class="form-label">Select File</label>
+                        <input type="file" class="form-control" id="file" name="file" required>
+                        <div class="form-text">Supported formats: CSV, JSON, DICOM, FASTQ</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="modality" class="form-label">Data Modality</label>
+                        <select class="form-select" id="modality" name="modality" required>
+                            <option value="">Select modality...</option>
+                            <option value="EHR">EHR Data</option>
+                            <option value="Images">Medical Images</option>
+                            <option value="Genomics">Genomics</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="patient_id" class="form-label">Patient ID (Optional)</label>
+                        <input type="number" class="form-control" id="patient_id" name="patient_id" placeholder="Enter patient ID">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-cloud-upload me-2"></i>Upload Data
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Upload Guidelines -->
+        <div class="card mt-4">
+            <div class="card-body">
+                <h6 class="card-title">Upload Guidelines</h6>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Maximum file size: 100MB
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Ensure data is properly anonymized
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Use standardized formats when possible
+                    </li>
+                    <li class="mb-0">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Include metadata for better processing
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Upload History -->
+    <div class="col-12 col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Recent Uploads</h5>
+                {% if uploads %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Filename</th>
+                                <th>Modality</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for upload in uploads %}
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-file-earmark-text me-2 text-primary"></i>
+                                        <span class="text-truncate" style="max-width: 150px;">{{ upload.filename }}</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-secondary">{{ upload.modality }}</span>
+                                </td>
+                                <td>
+                                    {% if upload.status == 'uploaded' %}
+                                        <span class="badge bg-success">Uploaded</span>
+                                    {% elif upload.status == 'processing' %}
+                                        <span class="badge bg-warning">Processing</span>
+                                    {% elif upload.status == 'completed' %}
+                                        <span class="badge bg-primary">Completed</span>
+                                    {% else %}
+                                        <span class="badge bg-danger">Error</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <small class="text-muted">{{ upload.uploaded_at.strftime('%m/%d %H:%M') }}</small>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="bi bi-cloud-upload fs-1 text-muted"></i>
+                    <p class="text-muted mt-2">No uploads yet</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Data Statistics -->
+        <div class="card mt-4">
+            <div class="card-body">
+                <h6 class="card-title">Data Statistics</h6>
+                <div class="row text-center">
+                    <div class="col-4">
+                        <h4 class="text-primary mb-0">{{ uploads | length }}</h4>
+                        <small class="text-muted">Total Files</small>
+                    </div>
+                    <div class="col-4">
+                        <h4 class="text-success mb-0">{{ uploads | selectattr('status', 'equalto', 'completed') | list | length }}</h4>
+                        <small class="text-muted">Processed</small>
+                    </div>
+                    <div class="col-4">
+                        <h4 class="text-warning mb-0">{{ uploads | selectattr('status', 'equalto', 'processing') | list | length }}</h4>
+                        <small class="text-muted">Pending</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Supported Formats -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Supported Data Formats</h5>
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <div class="border rounded p-3 text-center">
+                            <i class="bi bi-file-text fs-2 text-primary mb-2"></i>
+                            <h6>EHR Data</h6>
+                            <small class="text-muted">CSV, JSON, HL7 FHIR</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="border rounded p-3 text-center">
+                            <i class="bi bi-image fs-2 text-success mb-2"></i>
+                            <h6>Medical Images</h6>
+                            <small class="text-muted">DICOM, JPEG, PNG</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="border rounded p-3 text-center">
+                            <i class="bi bi-dna fs-2 text-warning mb-2"></i>
+                            <h6>Genomics</h6>
+                            <small class="text-muted">FASTQ, BAM, VCF</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="border rounded p-3 text-center">
+                            <i class="bi bi-file-earmark fs-2 text-info mb-2"></i>
+                            <h6>Other</h6>
+                            <small class="text-muted">TXT, XML, ZIP</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

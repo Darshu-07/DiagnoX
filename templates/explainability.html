@@ -1,0 +1,241 @@
+{% extends "base.html" %}
+
+{% block title %}Explainability - DiagnoX{% endblock %}
+{% block page_title %}Explainability{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h2 class="fw-bold">AI Explainability</h2>
+    <p class="text-muted">Understand how our AI models make diagnostic decisions</p>
+</div>
+
+<div class="row">
+    <!-- Model Interpretability -->
+    <div class="col-12 col-lg-8 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Feature Importance Analysis</h5>
+                <canvas id="featureChart" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Confidence Metrics -->
+    <div class="col-12 col-lg-4 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Model Confidence</h5>
+                <div class="text-center mb-4">
+                    <div class="position-relative d-inline-block">
+                        <canvas id="confidenceChart" width="200" height="200"></canvas>
+                        <div class="position-absolute top-50 start-50 translate-middle">
+                            <h3 class="mb-0">94.2%</h3>
+                            <small class="text-muted">Confidence</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="row text-center">
+                    <div class="col-6">
+                        <h5 class="text-success mb-0">High</h5>
+                        <small class="text-muted">>90%</small>
+                    </div>
+                    <div class="col-6">
+                        <h5 class="text-warning mb-0">Medium</h5>
+                        <small class="text-muted">70-90%</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Decision Path -->
+    <div class="col-12 col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Decision Path Visualization</h5>
+                <div class="border rounded p-3 mb-3">
+                    <div class="d-flex align-items-center mb-2">
+                        <div class="bg-primary bg-opacity-10 rounded-circle p-2 me-2">
+                            <i class="bi bi-arrow-right text-primary"></i>
+                        </div>
+                        <span>Input: Patient symptoms</span>
+                    </div>
+                    <div class="d-flex align-items-center mb-2">
+                        <div class="bg-success bg-opacity-10 rounded-circle p-2 me-2">
+                            <i class="bi bi-check-circle text-success"></i>
+                        </div>
+                        <span>Feature extraction</span>
+                    </div>
+                    <div class="d-flex align-items-center mb-2">
+                        <div class="bg-info bg-opacity-10 rounded-circle p-2 me-2">
+                            <i class="bi bi-gear text-info"></i>
+                        </div>
+                        <span>Model processing</span>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <div class="bg-warning bg-opacity-10 rounded-circle p-2 me-2">
+                            <i class="bi bi-lightbulb text-warning"></i>
+                        </div>
+                        <span>Output: Diagnosis</span>
+                    </div>
+                </div>
+                <p class="text-muted small">This visualization shows the step-by-step process our AI model follows to reach its diagnostic conclusion.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Model Performance -->
+    <div class="col-12 col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Model Performance Metrics</h5>
+                <div class="row">
+                    <div class="col-6 mb-3">
+                        <div class="text-center">
+                            <h4 class="text-primary mb-0">94.2%</h4>
+                            <small class="text-muted">Accuracy</small>
+                        </div>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <div class="text-center">
+                            <h4 class="text-success mb-0">92.8%</h4>
+                            <small class="text-muted">Precision</small>
+                        </div>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <div class="text-center">
+                            <h4 class="text-info mb-0">95.1%</h4>
+                            <small class="text-muted">Recall</small>
+                        </div>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <div class="text-center">
+                            <h4 class="text-warning mb-0">93.9%</h4>
+                            <small class="text-muted">F1-Score</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Explanation Details -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Detailed Explanations</h5>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="border rounded p-3 h-100">
+                            <h6 class="text-primary">SHAP Values</h6>
+                            <p class="small text-muted">Shapley Additive Explanations show how each feature contributes to the model's prediction.</p>
+                            <button class="btn btn-outline-primary btn-sm">View Details</button>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="border rounded p-3 h-100">
+                            <h6 class="text-success">LIME Analysis</h6>
+                            <p class="small text-muted">Local Interpretable Model-agnostic Explanations provide local explanations for individual predictions.</p>
+                            <button class="btn btn-outline-success btn-sm">View Details</button>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="border rounded p-3 h-100">
+                            <h6 class="text-info">Attention Maps</h6>
+                            <p class="small text-muted">Attention mechanisms highlight which parts of the input data the model focuses on.</p>
+                            <button class="btn btn-outline-info btn-sm">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Feature Importance Chart
+const featureCtx = document.getElementById('featureChart').getContext('2d');
+const featureChart = new Chart(featureCtx, {
+    type: 'bar',
+    data: {
+        labels: ['Blood Pressure', 'Heart Rate', 'Age', 'BMI', 'Cholesterol', 'Glucose'],
+        datasets: [{
+            label: 'Feature Importance',
+            data: [0.25, 0.20, 0.18, 0.15, 0.12, 0.10],
+            backgroundColor: [
+                'rgba(25, 118, 210, 0.8)',
+                'rgba(220, 0, 78, 0.8)',
+                'rgba(46, 125, 50, 0.8)',
+                'rgba(237, 108, 2, 0.8)',
+                'rgba(2, 136, 209, 0.8)',
+                'rgba(156, 39, 176, 0.8)'
+            ],
+            borderWidth: 0
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 0.3,
+                grid: {
+                    color: 'rgba(0,0,0,0.1)'
+                },
+                ticks: {
+                    font: {
+                        size: 10
+                    }
+                }
+            },
+            x: {
+                grid: {
+                    display: false
+                },
+                ticks: {
+                    font: {
+                        size: 9
+                    }
+                }
+            }
+        }
+    }
+});
+
+// Confidence Chart
+const confidenceCtx = document.getElementById('confidenceChart').getContext('2d');
+const confidenceChart = new Chart(confidenceCtx, {
+    type: 'doughnut',
+    data: {
+        labels: ['Confidence', 'Uncertainty'],
+        datasets: [{
+            data: [94.2, 5.8],
+            backgroundColor: ['#28a745', '#f8f9fa'],
+            borderWidth: 0,
+            cutout: '70%'
+        }]
+    },
+    options: {
+        responsive: false,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: false
+            }
+        }
+    }
+});
+</script>
+{% endblock %}
